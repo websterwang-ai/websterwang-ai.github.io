@@ -119,6 +119,8 @@ function detail(project, lang) {
 
 await fs.rm(outputRoot, { recursive: true, force: true });
 await fs.mkdir(outputRoot, { recursive: true });
+// Build a standalone launcher without embedding the private computer name or workspace data.
+await fs.cp(path.join(sourceRoot, "src/aperture"), path.join(outputRoot, "aperture"), { recursive: true });
 await fs.cp(path.join(sourceRoot, "assets"), path.join(outputRoot, "assets"), { recursive: true });
 const studioRoot = path.join(sourceRoot, "lantern-studio");
 const editorHtml = new Set(["index.html", "lantern-connect.html"]);
